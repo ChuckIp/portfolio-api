@@ -1,16 +1,54 @@
 <?php
 namespace App\Repositories;
 
-class ProductRepository
+// Models
+use App\Models\Partials;
+
+// Helpers
+use App\Helpers\Helper;
+
+// Laravel
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
+
+class GlobalContentRepository
 {
-    public function all()
+    /**
+     * Get all Partials and their contents
+     *
+     * @return Builder[]|Collection
+     */
+    public function all() : Builder|Collection
     {
-        return Product::all();
+        return Partials::with('partialContents')
+            ->get();
     }
 
-    public function find(int $id)
+    /**
+     * Get Partial by id
+     *
+     * @param int $id
+     * @return Builder|Model|null
+     */
+    public function findById(int $id) : Builder|Model|null
     {
-        return ;
+        return Partials::with('partialContents')
+            ->where('id', $id)
+            ->first();
+    }
+
+    /**
+     * Get Partial by title
+     *
+     * @param string $title
+     * @return Builder|Model|null
+     */
+    public function findByTitle(string $title) : Builder|Model|null
+    {
+        return Partials::with('partialContents')
+            ->where('partial_title', Helper::formatString($title))
+            ->first();
     }
 
     // TODO - no need to creat for now

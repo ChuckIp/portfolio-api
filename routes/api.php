@@ -19,6 +19,11 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::group(['middleware' => 'apiToken', 'prefix' => 'v1', 'name' => 'api.content.'], function() {
-    Route::get('/globalContent{partial?}', [GlobalContentController::class, 'index'])->name('global');
-    Route::get('/pageContent{page?}', [PageContentController::class, 'index'])->name('page');
+    // Global Content
+    Route::get('/global-content', [GlobalContentController::class, 'index'])
+        ->name('global.all');
+
+    // Page Content
+    Route::get('/pageContent{page?}', [PageContentController::class, 'index'])
+        ->name('page');
 });

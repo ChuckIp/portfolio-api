@@ -5,22 +5,48 @@ namespace App\Http\Controllers\api\v1;
 // Controllers
 use App\Http\Controllers\Controller;
 
+// Services
+use App\Services\GlobalContentService;
+
 // Laravel
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class GlobalContentController extends Controller
 {
-    public function index(Request $partial)
+    protected GlobalContentService $globalContentService;
+
+    /**
+     * Construct the controller
+     *
+     * @param GlobalContentService $service
+     */
+    public function __construct(GlobalContentService $service)
     {
-        // Validate $page parameter
+        $this->globalContentService = $service;
+    }
 
-        // Get Global content
+    /**
+     * Index function, return global content
+     * If no request params are given, return all global content
+     * Accepted request params, id & title
+     *
+     * @param Request $request
+     * @return JsonResponse
+     */
+    public function index(Request $request) : JsonResponse
+    {
+        $response = $this->globalContentService->resolveGlobalContent($request->id, $request->title);
 
+        if (!$response) {
+            return response()->json(
+                [
+                    'message' => 'No global content found with the given parameters.'
+                ],
+                404
+            );
+        }
 
-        return response()->json(
-            [
-                'message' => 'Hello Global Page Content! Paratial: ' . $partial->get('partial')
-            ]
-        );
+        return response()->json($response);
     }
 }
