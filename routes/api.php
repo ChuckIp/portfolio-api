@@ -1,6 +1,10 @@
 <?php
 
-use Illuminate\Http\Request;
+// Controllers
+use App\Http\Controllers\api\v1\GlobalContentController;
+use App\Http\Controllers\api\v1\PageContentController;
+
+// Laravel
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,6 +18,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+Route::group(['middleware' => 'apiToken', 'prefix' => 'v1', 'name' => 'api.content.'], function() {
+    Route::get('/globalContent{partial?}', [GlobalContentController::class, 'index'])->name('global');
+    Route::get('/pageContent{page?}', [PageContentController::class, 'index'])->name('page');
 });
