@@ -24,6 +24,6 @@ Route::group(['middleware' => 'apiToken', 'prefix' => 'v1', 'name' => 'api.conte
         ->name('global.all');
 
     // Page Content
-    Route::get('/pageContent{page?}', [PageContentController::class, 'index'])
+    Route::get('/page-content{page?}', [PageContentController::class, 'index'])
         ->name('page');
 });

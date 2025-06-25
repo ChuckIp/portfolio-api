@@ -5,6 +5,9 @@ namespace App\Http\Controllers\api\v1;
 // Controllers
 use App\Http\Controllers\Controller;
 
+// Request Validation
+use App\Http\Requests\GetGlobalContentRequest;
+
 // Services
 use App\Services\GlobalContentService;
 
@@ -31,12 +34,15 @@ class GlobalContentController extends Controller
      * If no request params are given, return all global content
      * Accepted request params, id & title
      *
-     * @param Request $request
+     * @param GetGlobalContentRequest $request
      * @return JsonResponse
      */
-    public function index(Request $request) : JsonResponse
+    public function index(GetGlobalContentRequest $request) : JsonResponse
     {
-        $response = $this->globalContentService->resolveGlobalContent($request->id, $request->title);
+        $response = $this->globalContentService->resolveGlobalContent(
+            $request->id,
+            $request->title
+        );
 
         if (!$response) {
             return response()->json(

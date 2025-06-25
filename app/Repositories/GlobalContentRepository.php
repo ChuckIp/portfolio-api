@@ -14,6 +14,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class GlobalContentRepository
 {
+    // Fields to get from the DB
+    const GET_GLOBAL_CONTENT_PARTIAL_FIELDS = [
+        'id',
+        'partial_title',
+    ];
+
+    const GET_GLOBAL_CONTENT_PARTIAL_CONTENT_FIELDS = [
+        'id',
+        'partial_id',
+        'content',
+    ];
+
     /**
      * Get all Partials and their contents
      *
@@ -21,8 +33,11 @@ class GlobalContentRepository
      */
     public function all() : Builder|Collection
     {
-        return Partials::with('partialContents')
-            ->get();
+        return Partials::with([
+            'partialContents' => function ($query) {
+                $query->select(self::GET_GLOBAL_CONTENT_PARTIAL_CONTENT_FIELDS);
+            }
+        ])->get(self::GET_GLOBAL_CONTENT_PARTIAL_FIELDS);
     }
 
     /**
@@ -33,9 +48,13 @@ class GlobalContentRepository
      */
     public function findById(int $id) : Builder|Model|null
     {
-        return Partials::with('partialContents')
+        return Partials::with([
+            'partialContents' => function ($query) {
+                $query->select(self::GET_GLOBAL_CONTENT_PARTIAL_CONTENT_FIELDS);
+            }
+        ])
             ->where('id', $id)
-            ->first();
+            ->first(self::GET_GLOBAL_CONTENT_PARTIAL_FIELDS);
     }
 
     /**
@@ -46,9 +65,13 @@ class GlobalContentRepository
      */
     public function findByTitle(string $title) : Builder|Model|null
     {
-        return Partials::with('partialContents')
+        return Partials::with([
+            'partialContents' => function ($query) {
+                $query->select(self::GET_GLOBAL_CONTENT_PARTIAL_CONTENT_FIELDS);
+            }
+        ])
             ->where('partial_title', Helper::formatString($title))
-            ->first();
+            ->first(self::GET_GLOBAL_CONTENT_PARTIAL_FIELDS);
     }
 
     // TODO - no need to creat for now
