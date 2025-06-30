@@ -39,10 +39,7 @@ class GlobalContentController extends Controller
      */
     public function index(GetGlobalContentRequest $request) : JsonResponse
     {
-        $response = $this->globalContentService->resolveGlobalContent(
-            $request->id,
-            $request->title
-        );
+        $response = $this->globalContentService->resolveGlobalContent($request);
 
         if (!$response) {
             return response()->json(

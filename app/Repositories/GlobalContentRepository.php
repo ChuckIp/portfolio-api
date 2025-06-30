@@ -41,40 +41,24 @@ class GlobalContentRepository
     }
 
     /**
-     * Get Partial by id
+     * Get Partial by attribute
      *
-     * @param int $id
+     * @param string $attribute
+     * @param string|int $attributeValue
      * @return Builder|Model|null
      */
-    public function findById(int $id) : Builder|Model|null
+    public function find(string $attribute, string|int $attributeValue) : Builder|Model|null
     {
         return Partials::with([
             'partialContents' => function ($query) {
                 $query->select(self::GET_GLOBAL_CONTENT_PARTIAL_CONTENT_FIELDS);
             }
         ])
-            ->where('id', $id)
+            ->where(Helper::formatString($attribute), Helper::formatString($attributeValue))
             ->first(self::GET_GLOBAL_CONTENT_PARTIAL_FIELDS);
     }
 
-    /**
-     * Get Partial by title
-     *
-     * @param string $title
-     * @return Builder|Model|null
-     */
-    public function findByTitle(string $title) : Builder|Model|null
-    {
-        return Partials::with([
-            'partialContents' => function ($query) {
-                $query->select(self::GET_GLOBAL_CONTENT_PARTIAL_CONTENT_FIELDS);
-            }
-        ])
-            ->where('partial_title', Helper::formatString($title))
-            ->first(self::GET_GLOBAL_CONTENT_PARTIAL_FIELDS);
-    }
-
-    // TODO - no need to creat for now
+    // TODO - no need to create for now
 //    public function create(array $data)
 //    {
 //        return;

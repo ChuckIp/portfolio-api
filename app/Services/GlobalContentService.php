@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Http\Requests\GetGlobalContentRequest;
 use App\Repositories\GlobalContentRepository;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -19,16 +20,24 @@ class GlobalContentService
     /**
      * Resolve the Global Content request to get the correct content
      *
-     * @param int|null $id
-     * @param string|null $title
+     * @param GetGlobalContentRequest $request
      * @return Builder|Collection|Model|null
      */
-    public function resolveGlobalContent(int|null $id, string|null $title): Builder|Collection|Model|null
+    public function resolveGlobalContent(GetGlobalContentRequest $request): Builder|Collection|Model|null
     {
-        if ($id) {
-            return $this->getGlobalContentById($id);
-        } elseif ($title) {
-            return $this->getGlobalContentByTitle($title);
+        if ($request->input('id')) {
+            $attribute = 'id';
+            $attributeValue = $request->input('id');
+        } else if ($request->input('partial')) {
+            $attribute = 'partial_title';
+            $attributeValue = $request->input('partial');
+        } else {
+            $attribute = null;
+            $attributeValue = null;
+        }
+
+        if ($attribute && $attributeValue) {
+            return $this->getGlobalContentByAttribute($attribute, $attributeValue);
         } else {
             return $this->listGlobalContents();
         }
@@ -47,23 +56,13 @@ class GlobalContentService
     /**
      * Get global content by id
      *
-     * @param int $id
+     * @param string $attribute
+     * @param string|int $attributeValue
      * @return Builder|Model|null
      */
-    private function getGlobalContentById(int $id): Builder|Model|null
+    private function getGlobalContentByAttribute(string $attribute, string|int $attributeValue): Builder|Model|null
     {
-        return $this->globalContentRepo->findById($id);
-    }
-
-    /**
-     * Get global content by title
-     *
-     * @param string $title
-     * @return Builder|Model|null
-     */
-    private function getGlobalContentByTitle(string $title) : Builder|Model|null
-    {
-        return $this->globalContentRepo->findByTitle($title);
+        return $this->globalContentRepo->find($attribute, $attributeValue);
     }
 
     // TODO: not needed yet
