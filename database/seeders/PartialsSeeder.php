@@ -18,7 +18,7 @@ class PartialsSeeder extends Seeder
         // Define partials and their contents
         $partialsData = [
             'navigation' => [
-                'about Me',
+                'about me',
                 'contact information',
                 'skills',
                 'experience',
